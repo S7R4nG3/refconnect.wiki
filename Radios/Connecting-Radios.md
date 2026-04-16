@@ -1,6 +1,6 @@
 # Connecting Your Radio
 
-The RefConnect application allows you to connect your radios using a SPP (Serial Port Profile) interface. You can connect your radio over this interface using different methods depending on the radio and the connection methods it supports.
+The RefConnect application allows you to connect your radios using a SPP (Serial Port Profile) interface. You can connect your radio over this interface using either USB or Bluetooth, depending on the radio and the connection methods it supports.
 
 ## Serial over USB
 
