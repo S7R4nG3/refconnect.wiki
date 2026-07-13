@@ -42,4 +42,4 @@ You're now ready to connect your radio to your machine, start RefConnect, and ge
 
 Windows and Linux machines both support the ability to use the TH-D75 over USB **AND** Bluetooth! Unfortunately MacOS has a driver limitation that cannot be worked around...
 
-For more details instructions on connecting via USB & Bluetooth, see the [Connecting-Radios page](Connecting-Radios.md).
+For more details instructions on connecting via USB & Bluetooth, see the [Connecting-Radios page](./Connecting-Radios.md).

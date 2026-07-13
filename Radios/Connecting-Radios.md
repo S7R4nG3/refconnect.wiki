@@ -38,7 +38,9 @@ In order to see what serial ports are related to your radio, you can use the fol
 5. Note the new serial devices that were added when you plugged in your radio.
 6. Press `CTRL + C` to stop running the command and exit the terminal window.
 
-For most radios, the `CI-V` interface will be on a lower incremented `/dev/cu.*` port than the data interface.
+**For most radios, you should try selecting the HIGHER incremented device for the data channel!**
+
+If that doesn't work, try selecting the lower incremented device and you should see the application pickup your transmissions.
 
 ## Serial over Bluetooth
 
