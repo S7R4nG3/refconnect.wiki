@@ -29,7 +29,7 @@ Additionally you can check out the latest [Releases](https://github.com/S7R4nG3/
 
 ## Initial Setup
 
-Setup within the RefConnect application is minimal, at a minimum you'll need to provide your callsign in the "Callsign" field, select the Reflector Type, Reflector ID, and Reflector Module, then select your radio's protocol (ICOM or Kenwood) and select your radio's serial port interface and hit Connect!
+Setup within the RefConnect application is minimal, at a minimum you'll need to provide your callsign in the "Callsign" field, select the Reflector Type, Reflector ID, and Reflector Module, then plug in your radio and turn it on. RefConnect will detect your radio and select the correct serial port for you automatically - check that the hint under the port selector says your radio was found and hit Connect!
 
 Additional configuration is available for Callsign Suffixes and Reflector Domains (for XRF/XLX reflectors).
 

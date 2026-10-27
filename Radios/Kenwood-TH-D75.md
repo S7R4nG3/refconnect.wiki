@@ -43,3 +43,5 @@ You're now ready to connect your radio to your machine, start RefConnect, and ge
 Windows and Linux machines both support the ability to use the TH-D75 over USB **AND** Bluetooth! Unfortunately MacOS has a driver limitation that cannot be worked around...
 
 For more details instructions on connecting via USB & Bluetooth, see the [Connecting-Radios page](./Connecting-Radios.md).
+
+If your radio drops off while you're linked to a reflector (power cycled, USB unplugged, or Bluetooth disconnected), you don't need to reconnect manually. RefConnect will log "Radio disconnected — reconnecting…" and keep trying to reopen the port, then log "Radio reconnected." once the radio is back.
