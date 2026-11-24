@@ -15,7 +15,17 @@ Radios RefConnect can identify:
 | Icom ID-52 PLUS | Yes | Not supported |
 | Kenwood TH-D75 | Yes | Yes (Linux only) |
 
-Other Icom and Kenwood radios connected over USB will show up in the list as "Icom radio" or "Kenwood radio". Icom radios with a Silicon Labs USB interface (IC-9700, IC-7300, IC-7100, etc.) are labelled with their model name so you can tell them apart, but are not selected automatically - the IC-9700 runs its External Gateway over its DATA jack rather than its USB port. See [[ICOM-IC-9700MK2]] for connecting it with the OPC-2350LU cable.
+Other Icom and Kenwood radios connected over USB will show up in the list as "Icom radio" or "Kenwood radio". Icom radios with a Silicon Labs USB interface (IC-9700, IC-7300, IC-7100, etc.) are labelled with their model name so you can tell them apart, but are not selected automatically.
+
+**Radios that need manual setup**
+
+These radios are confirmed to work with RefConnect, but RefConnect can't identify them, so you'll need to select the port and protocol yourself (see [Choosing a Port Manually](#choosing-a-port-manually)):
+
+| Radio | Connection | Protocol | Setup guide |
+|---|---|---|---|
+| Icom IC-9700MK2 | OPC-2350LU data cable on the radio's DATA jack | `ICOM (DV Gateway)` | [[ICOM-IC-9700MK2]] |
+
+The IC-9700MK2 runs its DV Gateway over its DATA jack, **not** its USB port. Its USB port shows up in the list with the radio's name, but that's not the port RefConnect needs. The OPC-2350LU cable is a generic USB serial cable, so it's listed as `FT232R USB UART` rather than as the radio.
 
 **Reading the port list**
 
@@ -25,6 +35,7 @@ Detected radios are listed first, with the best candidate selected for you. Each
 - `Icom IC-705 · CI-V (cu.usbmodem12401)` - the radio's control port, **NOT** the port you want
 - `Kenwood TH-D75 (ttyACM0)`
 - `TH-D75 · Bluetooth (rfcomm0)`
+- `FT232R USB UART (cu.usbserial-BG01HMHY)` - a USB serial data cable, such as the OPC-2350LU used with the IC-9700MK2. There's no ✓ because RefConnect doesn't check ports it doesn't recognize
 
 Keep an eye on the hint just below the port selector - it will tell you if your radio is ready, if you've selected the wrong port, or if something is preventing RefConnect from talking to your radio. See [[Troubleshooting]] for what each hint means.
 
@@ -35,9 +46,11 @@ If you pick a port by hand, RefConnect will keep your choice. Pressing the refre
 
 ## Choosing a Port Manually
 
-If your radio isn't listed as a known radio (for example, Bluetooth on Windows), you can still select its port from the list yourself. The steps below will help you work out which port belongs to your radio.
+If your radio isn't listed as a known radio (for example, Bluetooth on Windows, or a radio on a USB serial data cable like the IC-9700MK2), you can still select its port from the list yourself. The steps below will help you work out which port belongs to your radio.
 
 When you select a port RefConnect doesn't recognize as a radio, a **Protocol** selector appears below the port list. Choose `ICOM (DV Gateway)` for Icom radios or `Kenwood (MMDVM)` for Kenwood radios. Recognized radios set their protocol automatically, so the selector stays hidden for them.
+
+While an unrecognized port is selected, the hint under the port selector reads "No radio detected. If this port is your radio, choose its protocol below…". That's expected - pick the protocol and connect. RefConnect remembers the port and protocol, so next time that port is selected for you, unless a radio RefConnect does recognize is also plugged in.
 
 ## Serial over USB
 
@@ -56,13 +69,17 @@ If your radio supports CAT control as well as data transfer, you may see multipl
 
 For most radios, the `CI-V` interface will be on a lower COM port than the data interface.
 
+If you're using a USB serial data cable (like the IC-9700MK2's OPC-2350LU), install the cable's USB driver from Icom first. The cable gets its own `COM*` port, separate from any ports for the radio's own USB connection - use the cable's port.
+
 **MacOS**
 
 When connecting your radio on a MacOS machine, your OS should automatically recognize the device and open a serial interface in the format of a `/dev/cu.*` device (i.e. /dev/cu.usbmodem1201). RefConnect only lists the `/dev/cu.*` devices, since the matching `/dev/tty.*` devices can't be used by the application.
 
+USB serial data cables (like the IC-9700MK2's OPC-2350LU) show up as `/dev/cu.usbserial-*` instead (i.e. /dev/cu.usbserial-BG01HMHY).
+
 **Linux**
 
-When connecting your radio on a Linux machine, your OS should automatically recognize the device and open a serial interface in the format of a `/dev/ttyACM*` or `/dev/ttyUSB*` device.
+When connecting your radio on a Linux machine, your OS should automatically recognize the device and open a serial interface in the format of a `/dev/ttyACM*` or `/dev/ttyUSB*` device. Radios with a built-in USB port usually show up as `/dev/ttyACM*`. USB serial data cables (like the IC-9700MK2's OPC-2350LU) usually show up as `/dev/ttyUSB*`.
 
 Your user must be allowed to open serial devices. On most distributions this means being a member of the `dialout` group:
 
