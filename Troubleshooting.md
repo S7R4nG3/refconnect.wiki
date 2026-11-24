@@ -21,6 +21,25 @@ RefConnect shows a hint just below the radio port selector explaining the state 
 
 If your Kenwood radio is power cycled, unplugged, or loses its Bluetooth connection while you're linked to a reflector, RefConnect will log "Radio disconnected — reconnecting…" and keep trying to reopen the port. Once the radio is back you'll see "Radio reconnected." in the log - no need to reconnect manually.
 
+## Link Messages
+
+These messages show up in the log or status panel while you're connecting to a reflector or repeater, or while you're linked. See [[Linking-Reflectors]] for how linking works.
+
+| Message | What it means | What to do |
+|---|---|---|
+| Linked to *(host)* module *(X)* (read-only: gateway may not relay your transmissions) | A DPlus gateway accepted your link, but only for listening. | You'll hear traffic, but your transmissions may not go out, and the gateway may drop you if you transmit. Make sure your callsign is registered with the [DStar Gateway system](https://regist.dstargateway.org/Dstar.do) and that registration has had time to propagate. |
+| Link lost: no traffic from *(host)* for 30s | Nothing has come back from the reflector or gateway for 30 seconds. | Disconnect and connect again. If it keeps happening, check your internet connection and whether the reflector or repeater is up. If the link was read-only, the gateway probably dropped you for transmitting. |
+| Link closed by the far end | The reflector or gateway ended your link. | Connect again. If it happens straight away, check the module and, for repeaters, the callsign. |
+| connect rejected: no such repeater module | (DCS) The repeater gateway doesn't have the module you chose. | Check the repeater's callsign and module. |
+| Your radio's UR is set to "       E" (echo test)… sent as CQCQCQ | Your radio tried to send a gateway command (echo, info, unlink) over the link. Gateways only accept these from their own RF users. | Set your radio's UR to `CQCQCQ`. For an echo test, link to a reflector's echo module (`E`). |
+| Reflector audio from *(callsign)* paused for *(N)*s mid-transmission (network delay) — resumed. | A transmission stalled on the network for over a second, then carried on. RefConnect sent the header to your radio again so it keeps playing the audio. | Nothing - this is informational. If you see it a lot, the reflector or your network is congested. |
+| Receiving voice from the reflector without a valid header — the radio may not play it. | Audio arrived without the header your radio needs. | Usually happens if you link part-way through someone's transmission. The next transmission should play normally. |
+| *(XLX reflector)* may be behind a proxy… Try setting the Host field to the reflector's registry IP: *(IP)* | The XLX reflector's hostname points at a web proxy that doesn't carry reflector traffic. | Put the suggested IP in the Host field and connect again. |
+
+## Updates
+
+If the log says "Managed install detected — update via the package manager." and the update popup says the in-app updater is disabled, that's on purpose: RefConnect was installed from a `.deb`/`.rpm` package, the AUR, or an AppImage. Update with your package manager or download the new AppImage instead - see [Updates](Home#updates).
+
 ## Reporting an Unrecognized Radio
 
 If your radio isn't recognized by RefConnect, please open an [issue](https://github.com/S7R4nG3/refconnect/issues) with your radio's model and the `detect:` lines from the RefConnect log. These include the USB details RefConnect needs to add support for your radio.
