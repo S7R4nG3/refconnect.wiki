@@ -57,7 +57,7 @@ Each [release](https://github.com/S7R4nG3/refconnect/releases) also has `.deb`, 
 RefConnect checks for a new release every time it starts.
 
 - **Installed with the setup script or a zip bundle** - RefConnect offers to install the update for you and restarts when it's done.
-- **Installed from a `.deb`/`.rpm` package, the AUR, or an AppImage** - the in-app updater is turned off so it doesn't conflict with your package manager. Update with `sudo apt update && sudo apt upgrade`, `sudo dnf upgrade refconnect`, your AUR helper, or by downloading the new AppImage. If you installed a `.deb`/`.rpm` file by hand, add the package repository above so future updates arrive automatically.
+- **Installed from a `.deb`/`.rpm` package or an AppImage** - the in-app updater is turned off so it doesn't conflict with your package manager. Update with `sudo apt update && sudo apt upgrade`, `sudo dnf upgrade refconnect`, or by downloading the new AppImage. If you installed a `.deb`/`.rpm` file by hand, add the package repository above so future updates arrive automatically.
 
 ## Initial Setup
 

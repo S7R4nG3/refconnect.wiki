@@ -38,7 +38,7 @@ These messages show up in the log or status panel while you're connecting to a r
 
 ## Updates
 
-If the log says "Managed install detected — update via the package manager." and the update popup says the in-app updater is disabled, that's on purpose: RefConnect was installed from a `.deb`/`.rpm` package, the AUR, or an AppImage. Update with your package manager or download the new AppImage instead - see [Updates](Home#updates).
+If the log says "Managed install detected — update via the package manager." and the update popup says the in-app updater is disabled, that's on purpose: RefConnect was installed from a `.deb`/`.rpm` package or an AppImage. Update with your package manager or download the new AppImage instead - see [Updates](Home#updates).
 
 ## Reporting an Unrecognized Radio
 
