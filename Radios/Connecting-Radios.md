@@ -12,6 +12,7 @@ Radios RefConnect can identify:
 |---|---|---|
 | Icom IC-705 | Yes | Not supported by the radio |
 | Icom ID-52 | Yes | Not supported |
+| Icom ID-52 PLUS | Yes | Not supported |
 | Kenwood TH-D75 | Yes | Yes (Linux only) |
 
 Other Icom and Kenwood radios connected over USB will show up in the list as "Icom radio" or "Kenwood radio". Icom radios with a Silicon Labs USB interface (IC-9700, IC-7300, IC-7100, etc.) are labelled with their model name so you can tell them apart, but are not selected automatically - the IC-9700 runs its External Gateway over its DATA jack rather than its USB port.
