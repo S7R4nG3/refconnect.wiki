@@ -7,7 +7,7 @@ By making the application platform-agnostic, you only have to learn how the appl
 
 ## Getting Started
 
-If you're new to DStar and have not yet configured/connected your radios, I would recommend checking out the [[Connecting-Radios]] page for details on how to connect your radio to your computer, then checking out the individual [[Kenwood-TH-D75]] or [[ICOM-IC-705]] pages for settings unique to those radios.
+If you're new to DStar and have not yet configured/connected your radios, I would recommend checking out the [[Connecting-Radios]] page for details on how to connect your radio to your computer, then checking out the individual [[Kenwood-TH-D75]], [[ICOM-IC-705]] or [[ICOM-IC-9700MK2]] pages for settings unique to those radios.
 
 ## Installation
 
